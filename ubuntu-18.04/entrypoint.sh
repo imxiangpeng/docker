@@ -31,9 +31,7 @@ if id -Gn | grep &>/dev/null '\bsudo\b' || [ "$(id -u)" -eq 0 ]; then
         echo "ERROR: user name '$USER_NAME' already exists with a different uid; change USER or PUID" >&2
         exit 1
       fi
-      # -G sudo：沿用 %sudo 的免密 apt 规则；-s /bin/bash：与 admin 一致
       useradd -u "$USER_UID" -g "$USER_GID" -G sudo -m -s /bin/bash "$USER_NAME"
-      # 只有显式提供密码才设置，不再硬编码弱口令
       [ -z "${USER_PASSWORD:-}" ] || echo "$USER_NAME:$USER_PASSWORD" | chpasswd
     fi
   fi
