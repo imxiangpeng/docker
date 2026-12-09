@@ -1,7 +1,7 @@
 #!/bin/bash
 
 USER_UID=${USER_UID:-${PUID:-$(id -u)}}
-USER_GID=${USER_UID:-${PGID:-$(id -g)}}
+USER_GID=${USER_GID:-${PGID:-$(id -g)}}
 USER_NAME=${USER_NAME:-"user"}
 USER_HOME=/home/$USER_NAME
 
